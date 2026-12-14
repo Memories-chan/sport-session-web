@@ -1,0 +1,256 @@
+/* 账户和预约页面共用的结构和色彩。 */
+body{margin:0;background:#f4f4f4;color:#292929;font:3.6vw/1.55 sans-serif}.brand{position:relative}.strip{display:block;width:100%}.accountlink{position:absolute;right:18%;width:21%;top:16%;height:67%}.green{background:#006536;color:white;border-radius:1.0666666666666667vw;padding:1.6vw 2.6666666666666665vw;text-align:center}.shade{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:10}.dialog{width:82%;box-sizing:border-box;padding:4.266666666666667vw;background:white;border-radius:1.0666666666666667vw}.dialog .green{margin:3.7333333333333334vw 0 0 auto;width:10.666666666666666vw}
+
+/* 热区相对各自的图段定位，随屏宽等比缩放。 */
+
+/* 预约列表按内容撑开，公告从原图第 305 行开始。 */
+.home-bookings {
+  padding: 0 3.98vw;
+  background: #f0f0f0;
+  color: #063;
+  font-family: "Helvetica Neue", "PingFang SC", sans-serif;
+}
+.home-bookings h2 { margin: 0 0 3.15vw; font-size: 4.73vw; line-height: 5vw; }
+.summary {
+  display: flex;
+  align-items: center;
+  min-height: 9.35vw;
+  padding: 0 1.99vw;
+  background: white;
+  border-radius: 1vw;
+  color: #333;
+  font-size: 3.42vw;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.summary + .summary { margin-top: 1.99vw; }
+.all { display: block; text-align: right; padding-top: 2.2vw; font: inherit; font-weight: 600; font-size: 3.98vw; }
+.home-notices { overflow: hidden; }
+.home-notices img { margin-top: -25.29vw; }
+/* 仅覆盖校区图片下方的整张「我的预约」卡片。 */
+.campus-bookings {
+  position: absolute;
+  inset: 44.8254% 10.44776% 26.60317%;
+  border-radius: 3.73vw;
+}
+.home-account{position:absolute;left:62%;width:20%;top:1%;height:7%}
+
+.panel{position:relative}.head{z-index:2}.hit{position:absolute}.newdate,.modalDate,.modalCode{background:white;color:#666;font:3.3333333333333335vw/5.066666666666666vw Arial,sans-serif;white-space:nowrap}/* 修改日期时覆盖底图上的旧日期和时钟，再让新日期与原图时钟并排显示。 */
+.newdate {
+  display: flex;
+  align-items: center;
+  gap: 2.3vw;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 35vw;
+  height: 100%;
+  padding-left: 0.73vw;
+  font-family: "Helvetica Neue", "PingFang SC", system-ui, sans-serif;
+  font-size: 3.48vw;
+  letter-spacing: 0.06vw;
+  padding-top: 0.35vw;
+  font-variant-numeric: tabular-nums;
+}
+.newdate::after {
+  content: "";
+  flex: 0 0 3.65vw;
+  height: 3.65vw;
+  transform: translateY(-0.42vw);
+  /* 截取第一张卡片中完整的时钟，四周各留两个原图像素。 */
+  background: url("assets/reference/card0.png?v=edge-clean2") -61.02819vw -28.52405vw / 100vw auto no-repeat;
+}.day{display:block;background:#006633;color:white;text-align:center;padding:1.3333333333333333vw 0}
+/* 只覆盖状态值，保留标签、边框和右侧箭头。 */
+.allstate {
+  position:absolute;
+  inset:35% 23% 9% 7.8%;
+  display:flex;
+  align-items:center;
+  background:white;
+  color:#222;
+  font:4vw/1.25 sans-serif;
+}
+/* 连续使用第一种底图时，上下留白共 39 像素，收至 24 像素。 */
+.art-0 + .art-0 {
+  margin-top:-1.24378vw;
+  clip-path:inset(1.24378vw 0 0);
+}
+.dismiss{position:fixed;inset:0;z-index:1}.options,.calendar{position:absolute;z-index:2;box-shadow:0 0.8vw 2.1333333333333333vw #0003}.options{left:50.58%;top:64.75%;width:37.48%}.calendar{height:72.47vw;left:9.95%;top:88.54%;width:72%;box-sizing:border-box;padding:2.1333333333333333vw 2.6666666666666665vw 5.6vw;background:white;border-radius:0.6666666666666666vw;font-size:3.2vw}.calbar,.grid{display:flex;text-align:center}.calbar{height:12vw;align-items:center;justify-content:space-between;font-weight:bold}.calbar span{padding:0 2.6666666666666665vw;font-size:5.066666666666666vw;color:#555}.grid{flex-wrap:wrap}.muted{color:#888}.on{color:#647cff}.cancelled,.blank{background:white;height:100%}.cancelled{color:#888;text-align:center}.modal{width:88.14%}
+/* 两行以 1063 × 932 的弹窗底图为基准，保持文本与原图同一左边距。 */
+.modalDate, .modalCode {
+  position: absolute;
+  left: 27.09313%;
+  width: 39.51082%;
+}
+.modalDate { top: 28.32618%; }
+.modalCode { top: 57.29614%; }
+div.modalDate, div.modalCode {
+  box-sizing: border-box;
+  padding-left: 1vw;
+  width: 66%;
+  font: 400 3.48vw/4.975vw "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+/* 整行覆盖底图旧费用，让标签、币种和金额共用字号与基线。 */
+.modalFee {
+  position: absolute;
+  left: 6.77%;
+  right: 10%;
+  top: 70.17%;
+  transform: translateY(-50%);
+  background: white;
+  color: #666;
+  font: 400 3.48vw/1.5 "PingFang SC", "Helvetica Neue", sans-serif;
+  letter-spacing: 0.06vw;
+  white-space: nowrap;
+}
+.okay{position:absolute;right:3%;bottom:2%;width:22%;height:15%}
+.exactcal{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.grid span,.grid div{width:14.285%;height:8.45vw;line-height:8.45vw}.clear{text-align:center;color:#063;position:absolute;bottom:0;left:20%;width:60%}
+.value{background:white;color:#222;font:3.466666666666667vw/1.4 sans-serif;margin-top:1.3333333333333333vw}
+.wrap{position:relative}.back,.trigger,.option,.list{position:absolute}.back{left:4%;top:29%;width:22%;height:36%}.trigger{left:30%;top:22%;width:66%;height:48%}.overlay{position:fixed;inset:0;z-index:1}.list{left:29.85%;top:80.45%;width:66.34%;z-index:2;box-shadow:0 0.6666666666666666vw 2.4vw #0004}.option{left:0;width:100%;height:19.4%}
+a{color:inherit;text-decoration:none}.hit input,.hit select{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;opacity:0}img{height:auto}.menu-shell{position:sticky;top:0;z-index:5}
+
+/* 只在三个已擦除的值上放置输入框。点按后可直接输入，空值显示圆点。 */
+.profile-field {
+  position: absolute;
+  right: 16%;
+  width: 46%;
+  height: 12%;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: white;
+  color: #252525;
+  text-align: right;
+  font: 600 3.55vw/1.4 system-ui, sans-serif;
+}
+.profile-field::placeholder { color: #888; }
+.profile-field:focus { outline: 1px solid #006633; }
+
+/* 导航底图最右侧的 30 个原图像素含截屏竖条，裁去后露出白底。 */
+.menu-shell .wrap { background: #fff; }
+.menu-shell .wrap > img.strip { clip-path: inset(0 2.5% 0 0); }
+
+.display-only {pointer-events:none}
+/* 底图中的「校」比同一行其余字细，仅在该字的留白内重排。 */
+.venue-character {
+  position: absolute;
+  left: 30.1vw;
+  width: 3.98vw;
+  background: white;
+  color: #222;
+  text-align: center;
+  font: 600 3.98vw/4.4vw "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+/* 两种底图中的编号行分别从第 265 和 250 个像素开始。 */
+.art-0 .card-cost { top: 37.74929%; }
+.art-1 .card-cost { top: 42.30118%; }
+.card-cost {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  position: absolute;
+  left: 26.1%;
+  right: 14.5%;
+  background: white;
+  color: #b68700;
+  font: 400 2.985vw/1.35 "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+
+  white-space: nowrap;
+}
+/* 编号和费用原图均高 50 像素，保留图片自带的间距。 */
+.card-cost.reference-code {
+  left: 24.87562%;
+  gap: 0;
+  align-items: center;
+}
+.reference-code img {
+  flex: none;
+  width: auto;
+  height: 4.14594vw;
+}
+.record-code {
+  flex: 0 1 auto;
+  min-width: 0;
+  letter-spacing: 0.12vw;
+  font-variant-numeric: lining-nums;
+}
+.code-prefix {
+  font-family: Arial, sans-serif;
+}
+/* 预约页尾底图自带竖线。仅覆盖右侧空白，按原图第 278 行切换底色。 */
+.panel:has(> .page-one)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 98%;
+  background: linear-gradient(#f5f5f5 24.25829%, #333 24.25829%);
+  pointer-events: none;
+}
+.page-one {position:absolute;left:44.78%;top:3.58%;width:8.46%;height:8.9%;padding:0;border:0;background:transparent;cursor:pointer}
+.record-editor {max-height:90vh;overflow-y:auto;box-sizing:border-box;width:min(88%,26rem);padding:20px;background:white;border-radius:8px;font:16px/1.5 system-ui,sans-serif}
+.record-editor label {display:block;margin-top:12px}
+.record-editor select,.record-editor input {display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:8px;border:1px solid #bbb;border-radius:4px;background:white;color:#222;font:inherit}
+.editor-actions {display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.editor-actions button {padding:6px 18px;border:1px solid #006633;border-radius:4px;background:white;color:#006633;font:inherit}
+.editor-actions button:last-child {background:#006633;color:white}
+
+.records-empty {margin:0 6% 0 4%;padding:20px;text-align:center;background:white;color:#666}
+/* 取第二张卡片中「运动时 ¥5」的 200 × 50 区域，保留原始人民币符号。 */
+.record-fee {
+  flex: none;
+  width: 16.58375vw;
+  height: 4.14594vw;
+  align-self: center;
+  background: white url("assets/reference/card1.png?v=edge-clean2") 65.80517% 46.21072% / 603% auto no-repeat;
+  color: transparent;
+}
+.record-code,.modalCode {overflow:hidden;text-overflow:ellipsis}
+
+/* 以 1206 像素宽的参考图为准，卡片和图标等比缩放。 */
+#hidden-notice {
+  box-sizing: border-box;
+  width: min(87.06vw, 420px);
+  max-height: 92dvh;
+  margin: auto;
+  padding: min(7.96vw, 38px) 0;
+  border: 0;
+  border-radius: min(3vw, 14px);
+  background: white;
+  color: #333;
+  text-align: center;
+  box-shadow: 0 1vw 2vw rgb(0 0 0 / 16%);
+  font-family: "PingFang SC", system-ui, sans-serif;
+}
+#hidden-notice::backdrop { background: rgb(0 0 0 / 50%); }
+body:has(#hidden-notice[open]) { overflow: hidden; }
+#hidden-notice .notice-check {
+  display: block;
+  width: 25.142857%;
+  margin: 0 auto 0 38.571429%;
+}
+#hidden-notice h2 {
+  margin: 6.86% 0 2.86%;
+  letter-spacing: .03em;
+  font-size: min(4.98vw, 24px);
+  line-height: 1.4;
+  font-weight: 500;
+}
+/* 打开时焦点落在标题，键盘切到关闭按钮时仍显示焦点框。 */
+#hidden-heading:focus { outline: none; }
+/* 保留原生按钮的焦点和关闭行为，文字随参考图一起缩放。 */
+#hidden-notice button {
+  display: block;
+  margin: 0 auto;
+  padding: 0;
+  appearance: none;
+  width: 21.904762%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#hidden-notice button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
